@@ -25,6 +25,7 @@ body.on #side{display:block}
 #cc{right:6px;bottom:calc(104px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;gap:4px;z-index:2}body.on #cc{display:flex}
 #gn{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:0}#gn[hidden]{display:none}#gn input,#code #gn textarea{padding:8px;border-radius:8px;border:1px solid var(--mu);background:transparent;color:var(--fg);font:13px ui-monospace,monospace}#code #gn textarea{flex:none;height:80px}
 #gout{white-space:pre-wrap;font:11px ui-monospace,monospace;border:1px solid var(--mu);border-radius:8px;padding:6px;overflow:auto;max-height:34vh}
+#cd{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:0}#cd[hidden]{display:none}#cd input{padding:8px;border-radius:8px;border:1px solid var(--mu);background:transparent;color:var(--fg);font:13px ui-monospace,monospace}#code #cd textarea{flex:none;height:110px;font-size:11px}#cmsg{white-space:pre-wrap;font:12px ui-monospace,monospace;border:1px solid var(--mu);border-radius:8px;padding:6px}
 #st{left:6px;right:6px;bottom:calc(62px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--mu);padding:5px 8px}
 #bar{left:6px;right:6px;bottom:calc(6px + env(safe-area-inset-bottom,0px));display:flex;gap:6px}
 #bar input{flex:1;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--mu);background:transparent;color:var(--fg);font-size:15px}
@@ -34,15 +35,29 @@ body.on #side{display:block}
 #fv{inset:calc(56px + env(safe-area-inset-top,0px)) 6px 6px 6px;z-index:5;display:flex;flex-direction:column;gap:6px}#fv[hidden]{display:none}#fvf{flex:1;border:0;border-radius:8px;background:#fff}
 </style></head><body>
 <canvas id="c"></canvas>
-<div class="pn" id="top"><button id="nw">New</button><label class="b">Import GLB<input id="glb" type="file" accept=".glb,.gltf" multiple hidden></label><button id="pv">Preview</button><button class="s" id="png" disabled>PNG</button><button class="s" id="sv">Save</button><button class="s" id="un">Undo</button><button class="s" id="rd">Redo</button></div>
-<div class="pn" id="code"><div style="display:flex;gap:6px"><button class="s a" id="t1">Scene script</button><button class="s" id="t2">Engine code</button><button class="s" id="t3">Files</button><button class="s" id="t4">Generate</button><button id="rs">Run script</button></div><textarea id="src" spellcheck="false"></textarea><pre id="en" hidden></pre><div id="fl" hidden><div class="row"><label class="b">Add file<input id="af" type="file" multiple hidden></label><input id="nfn" placeholder="new file name, e.g. index.html"><button id="nfb">Create</button><button class="s" id="zp">Download zip</button></div><div id="fls"></div><div id="fn" style="color:var(--mu);font-size:12px">Press Edit on a text file to change it</div><textarea id="fe" spellcheck="false"></textarea></div><div id="gn" hidden><div style="color:var(--mu);font-size:12px">Generate 3D with fal.ai Trellis (image to 3D). Pick a photo, or type a description and it makes the picture first. Your key stays in this browser only.</div><input id="gt" type="password" placeholder="fal key (paste once)"><input id="gq" placeholder="Describe it, e.g. a soldier in desert armor"><div style="display:flex;gap:6px;flex-wrap:wrap"><label class="b">Pick photo<input id="gf" type="file" accept="image/*" hidden></label><button id="gg">Generate</button></div><div id="gout"></div></div></div>
+<div class="pn" id="top"><button id="nw">New</button><label class="b">Import 3D<input id="glb" type="file" accept=".glb,.gltf,.fbx,.obj,.mtl,.zip,.bin,image/*" multiple hidden></label><button id="pv">Preview</button><button class="s" id="png" disabled>PNG</button><button class="s" id="sv">Save</button><button class="s" id="ex">Export GLB</button><button class="s" id="un">Undo</button><button class="s" id="rd">Redo</button></div>
+<div class="pn" id="code"><div style="display:flex;gap:6px"><button class="s a" id="t1">Scene script</button><button class="s" id="t2">Engine code</button><button class="s" id="t3">Files</button><button class="s" id="t4">Generate</button><button class="s" id="t5">Cloud</button><button id="rs">Run script</button></div><textarea id="src" spellcheck="false"></textarea><pre id="en" hidden></pre><div id="fl" hidden><div class="row"><label class="b">Add file<input id="af" type="file" multiple hidden></label><input id="nfn" placeholder="new file name, e.g. index.html"><button id="nfb">Create</button><button class="s" id="zp">Download zip</button></div><div id="fls"></div><div id="fn" style="color:var(--mu);font-size:12px">Press Edit on a text file to change it</div><textarea id="fe" spellcheck="false"></textarea></div><div id="gn" hidden><div style="color:var(--mu);font-size:12px">Generate 3D with fal.ai Trellis (image to 3D). Pick a photo, or type a description and it makes the picture first. Your key stays in this browser only.</div><input id="gt" type="password" placeholder="fal key (paste once)"><input id="gq" placeholder="Describe it, e.g. a soldier in desert armor"><div style="display:flex;gap:6px;flex-wrap:wrap"><label class="b">Pick photo<input id="gf" type="file" accept="image/*" hidden></label><button id="gg">Generate</button></div><div id="gout"></div></div><div id="cd" hidden><div style="color:var(--mu);font-size:12px">Save your project online with Supabase (free). The anon key is made to be public; your files stay private to your account.</div><details><summary>First-time setup SQL</summary><textarea readonly id="csql" spellcheck="false">insert into storage.buckets (id, name, public) values ('nova-engine','nova-engine',false) on conflict (id) do nothing;
+create policy "nova read" on storage.objects for select to authenticated using (bucket_id='nova-engine' and (storage.foldername(name))[1]=auth.uid()::text);
+create policy "nova insert" on storage.objects for insert to authenticated with check (bucket_id='nova-engine' and (storage.foldername(name))[1]=auth.uid()::text);
+create policy "nova update" on storage.objects for update to authenticated using (bucket_id='nova-engine' and (storage.foldername(name))[1]=auth.uid()::text);
+create policy "nova delete" on storage.objects for delete to authenticated using (bucket_id='nova-engine' and (storage.foldername(name))[1]=auth.uid()::text);</textarea></details><input id="cu" placeholder="Supabase project URL (https://xxxx.supabase.co)"><input id="ck" placeholder="Supabase anon public key"><input id="ce" type="email" placeholder="Email"><input id="cp" type="password" placeholder="Password"><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="cin">Sign in</button><button class="s" id="cup">Sign up</button><button class="s" id="cso">Sign out</button></div><input id="cn" placeholder="Project name, e.g. eko-city"><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="csv">Save to cloud</button><button class="s" id="cls">My projects</button></div><div id="cl"></div><div id="cmsg"></div></div></div>
 <div class="pn" id="fv" hidden><button class="s" id="fvc">Close</button><iframe id="fvf" sandbox="allow-scripts"></iframe></div>
 <div class="pn" id="side"><div id="ol"></div><div id="tf"><input id="tx" type="number" step="any" title="x"><input id="ty" type="number" step="any" title="y"><input id="tz" type="number" step="any" title="z"><input id="tr" type="number" step="any" title="rotate deg"><input id="sx" type="number" step="any" title="scale x"><input id="sy" type="number" step="any" title="scale y"><input id="sz" type="number" step="any" title="scale z"></div><div style="color:var(--mu);margin-top:4px">x y z | rotate | scale x y z. Tap an object in 3D to select it.</div><div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap"><button class="s" id="bu">Up</button><button class="s" id="bd">Down</button><button class="s" id="bn">Next</button><button class="s" id="bg">Drag: off</button><button class="s" id="cp">Copy</button><button class="s" id="ps">Paste</button><button class="s" id="dp">Duplicate</button><button id="dl">Delete</button></div></div>
 <div class="pn" id="cc"><button class="s" id="cm">Cam: orbit</button><button class="s" id="sm">Slower</button><button class="s" id="sp">Faster</button><button class="s" id="cu">Up</button><button class="s" id="cd">Down</button></div>
 <div class="pn" id="st">Empty scene ready. Import a GLB or type a command.</div>
 <div class="pn" id="bar"><input id="cmd" placeholder="add 5 buildings inside myproject" autocomplete="off"><button id="go">Run</button></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/fflate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/curves/NURBSUtils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/curves/NURBSCurve.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/MTLLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
@@ -100,9 +115,34 @@ function retex(o){o.node.traverse(m=>{if(m.isMesh&&m.material.map&&o.type==='bui
 function pick(e){if(mode==='play')return;const r=cv.getBoundingClientRect();rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)),C);
  const rt=objs.filter(o=>o.type!=='part'),h=rc.intersectObjects(rt.map(o=>o.node),true);if(!h.length)return;let n=h[0].object;while(n&&!rt.some(o=>o.node===n))n=n.parent;const rr=rt.find(q=>q.node===n);if(!rr)return;
  sel=(rr.type==='building'||rr.type==='tree')?rr:partOf(h[0].object);list();st('Selected '+sel.name+(sel.node.children.length?' ('+sel.node.children.length+' parts inside, use Down)':''))}
-function loadGLB(buf,fname,nm){return new Promise(res=>new T.GLTFLoader().parse(buf,'',g=>{const m=g.scene;let sk=false;m.traverse(o=>{if(o.isSkinnedMesh)sk=true;if(o.isMesh)o.castShadow=o.receiveShadow=true});
- const w=new T.Group();w.add(m);const o=reg(uniq(nm||fname),w,sk?'character':'glb',g.animations);o.file=fname;
- if(sk){fit(o,1.8);w.position.x=objs.filter(q=>q.type==='character').length*2-2}focus(o);res(o)},e=>{st('Could not read '+fname);res(null)}))}
+const BU=new Map(),sz=s=>s.replace(/[^\w.\-]/g,'_');
+function fileByUrl(u){const n=decodeURIComponent(String(u).split('?')[0]).split(/[\\/]/).pop().toLowerCase().replace(/[^\w.\-]/g,'_'),k=Object.keys(files).find(x=>x.toLowerCase()===n);return k?files[k]:null}
+const MG=new T.LoadingManager();
+const PX="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=";
+MG.setURLModifier(u=>{window._lu=u;if(/^(data|blob):/.test(u))return u;const n=decodeURIComponent(String(u).split('?')[0]).split(/[\\/]/).pop().toLowerCase().replace(/[^\w.\-]/g,'_'),k=Object.keys(files).find(x=>x.toLowerCase()===n);
+ if(!k||!files[k].buf)return(/\.(png|jpe?g|webp|gif|bmp|tga)$/i.test(n)&&!/^[a-z][a-z0-9+.-]*:/i.test(u))?PX:u;
+ if(!BU.has(k)||BU.get(k).b!==files[k].buf)BU.set(k,{b:files[k].buf,u:URL.createObjectURL(new Blob([files[k].buf]))});return BU.get(k).u});
+async function ingest(L){const names=[],put=async(n0,d)=>{const n=sz(n0);files[n]=TXT.test(n)?{text:new TextDecoder().decode(d)}:{buf:d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength)};dbp('put','file:'+n,files[n]);names.push(n)};
+ for(const f of L){if(/\.zip$/i.test(f.name)){const z=fflate.unzipSync(new Uint8Array(await f.arrayBuffer()));for(const p in z){if(p.endsWith('/')||p.startsWith('__MACOSX'))continue;await put(p.split('/').pop(),z[p])}}
+  else await put(f.name,new Uint8Array(await f.arrayBuffer()))}return names}
+function isGltf(b){const s=new TextDecoder().decode(new Uint8Array(b,0,Math.min(b.byteLength,16)));return s.startsWith('glTF')||/^\s*\{/.test(s)}
+function loadGLB(buf,fname,nm){return new Promise(res=>{const ext=(fname.split('.').pop()||'').toLowerCase();
+ const done=(m,anims)=>{let sk=false;m.traverse(o=>{if(o.isSkinnedMesh)sk=true;if(o.isMesh)o.castShadow=o.receiveShadow=true});
+  const w=new T.Group();w.add(m);const o=reg(uniq(nm||fname),w,sk?'character':'glb',anims||[]);o.file=fname;
+  if(sk){fit(o,1.8);w.position.x=objs.filter(q=>q.type==='character').length*2-2}
+  else if(ext==='fbx'){const s=bbox(o).getSize(new T.Vector3());if(Math.max(s.x,s.y,s.z)>200)w.scale.setScalar(.01)}
+  focus(o);res(o)};
+ try{if(ext==='fbx'){const g=new T.FBXLoader(MG).parse(buf,'');done(g,g.animations)}
+  else if(ext==='obj'){const tx=new TextDecoder().decode(buf),ml=(tx.match(/^\s*mtllib\s+(.+?)\s*$/m)||[])[1],lo=new T.OBJLoader(MG),mf=ml&&fileByUrl(ml);
+   if(mf&&mf.buf){const mt=new T.MTLLoader(MG).parse(new TextDecoder().decode(mf.buf),'');mt.preload();lo.setMaterials(mt)}
+   done(lo.parse(tx),[])}
+  else{if(!isGltf(buf)){st('Could not read '+fname+': this is not a valid 3D file (it starts with '+JSON.stringify(new TextDecoder().decode(new Uint8Array(buf,0,Math.min(buf.byteLength,12))))+'). If it came from an old Export GLB, delete it and export again.');res(null);return}const mk=p=>{const gl=new T.GLTFLoader(MG);if(T.DRACOLoader)gl.setDRACOLoader(new T.DRACOLoader().setDecoderPath(p));if(window.MeshoptDecoder)gl.setMeshoptDecoder(window.MeshoptDecoder);return gl},
+   P1='https://www.gstatic.com/draco/versioned/decoders/1.4.1/',P2='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/gltf/',
+   ok=g=>{try{done(g.scene,g.animations)}catch(er){st('Could not build '+fname+': '+(er.message||er));res(null)}},
+   fail=e=>{st('Could not read '+fname+': '+((e&&e.message)||e)+' [last request: '+String(window._lu||'none').slice(0,90)+']');res(null)};
+   const plain=()=>{const gl=new T.GLTFLoader();if(T.DRACOLoader)gl.setDRACOLoader(new T.DRACOLoader().setDecoderPath(P2));return gl};
+   mk(P1).parse(buf.slice(0),'',ok,e=>{if(/fetch|network|load|draco/i.test((e&&e.message)||String(e)))mk(P2).parse(buf.slice(0),'',ok,e2=>plain().parse(buf.slice(0),'',ok,fail));else fail(e)})}}
+ catch(e){st('Could not read '+fname+': '+(e.message||e));res(null)}})}
 function fit(o,h){const b=bbox(o),s=(b.max.y-b.min.y)||1;o.node.scale.multiplyScalar(h/s);const b2=bbox(o);o.node.position.y-=b2.min.y}
 const VERBS='new add set move rotate scale fit delete select focus play free time ground import cam size color help copy paste duplicate speed'.split(' ');
 async function exec(line,log=true){const w=line.trim().split(/\s+/),v=(w[0]||'').toLowerCase();if(!v)return true;
@@ -142,12 +182,14 @@ async function run(t){t=t.trim();if(!t)return;if(/^undo$/i.test(t)){undo();retur
  let n=0;for(const x of c)if(await exec(x))n++;st('AI ran '+n+' of '+c.length+' commands')}catch(e){st('Error: '+e.message)}}
 $('#go').onclick=()=>{run($('#cmd').value);$('#cmd').value=''};$('#cmd').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
 $('#nw').onclick=()=>exec('new');
-$('#glb').onchange=async e=>{for(const f of e.target.files){st('Loading '+f.name+'...');const b=await f.arrayBuffer();files[f.name]={buf:b};dbp('put','file:'+f.name,files[f.name]);pushH();const o=await loadGLB(b.slice(0),f.name);if(o){script.push('import '+f.name+' as '+o.name);$('#src').value=script.join('\n');saveScript();st('Imported '+o.name)}}fl();e.target.value=''};
+$('#glb').onchange=async e=>{const L=[...e.target.files];e.target.value='';st('Reading '+L.length+' file(s)...');const names=await ingest(L);
+ for(const n of names){if(!/\.(glb|gltf|fbx|obj)$/i.test(n))continue;st('Loading '+n+'...');pushH();const o=await loadGLB(files[n].buf.slice(0),n);
+  if(o){script.push('import '+n+' as '+o.name);$('#src').value=script.join('\n');saveScript();st('Imported '+o.name+' with its textures')}}fl()};
 $('#ol').onclick=e=>{const o=find(e.target.dataset.n);if(o){sel=o;list()}};
 ['tx','ty','tz','tr','sx','sy','sz'].forEach(id=>{$('#'+id).onfocus=()=>{tf0=snap();tfd=false};$('#'+id).oninput=()=>{if(!sel)return;if(!tfd&&tf0){hist.push(tf0);redo.length=0;tfd=true}const n=sel.node;n.position.set(+$('#tx').value||0,+$('#ty').value||0,+$('#tz').value||0);n.rotation.y=(+$('#tr').value||0)*Math.PI/180;const g=a=>+$('#s'+a).value>0?+$('#s'+a).value:n.scale[a];n.scale.set(g('x'),g('y'),g('z'));retex(sel);hlUp()};
  $('#'+id).onchange=()=>{const n=sel.node,p=n.position,c=n.scale;script.push('set '+sel.name+' '+[p.x,p.y,p.z].map(v=>+v.toFixed(2)).join(' '),'rotate '+sel.name+' '+Math.round(n.rotation.y*180/Math.PI),'scale '+sel.name+' '+[c.x,c.y,c.z].map(v=>+v.toFixed(3)).join(' '));$('#src').value=script.join('\n');saveScript()}});
-function tab(n){['src','en','fl','gn'].forEach((id,i)=>$('#'+id).hidden=i!==n);[1,2,3,4].forEach(i=>$('#t'+i).classList.toggle('a',i===n+1));if(n===1)$('#en').textContent=$('#eng').textContent;if(n===2)fl()}
-$('#t1').onclick=()=>tab(0);$('#t2').onclick=()=>tab(1);$('#t3').onclick=()=>tab(2);$('#t4').onclick=()=>tab(3);
+function tab(n){['src','en','fl','gn','cd'].forEach((id,i)=>$('#'+id).hidden=i!==n);[1,2,3,4,5].forEach(i=>$('#t'+i).classList.toggle('a',i===n+1));if(n===1)$('#en').textContent=$('#eng').textContent;if(n===2)fl()}
+$('#t1').onclick=()=>tab(0);$('#t2').onclick=()=>tab(1);$('#t3').onclick=()=>tab(2);$('#t4').onclick=()=>tab(3);$('#t5').onclick=()=>tab(4);
 $('#rs').onclick=async()=>{const L=$('#src').value.split('\n').filter(x=>x.trim());reset();for(const l of L)await exec(l);st('Script ran: '+L.length+' lines')};
 $('#sv').onclick=()=>save('nova-project.json',new Blob([JSON.stringify({engine:'nova',script,glbFiles:Object.keys(files)},null,1)],{type:'application/json'}));
 async function save(fn,data){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement('a');a.href=u;a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);st('Saved '+fn)}
@@ -227,7 +269,7 @@ const IDX='<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>My game</ti
 const idb=new Promise(ok=>{try{const q=indexedDB.open('nova',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch(e){ok(null)}});
 async function dbp(m,k,v){const d=await idb;if(!d)return;return new Promise(r=>{try{const t=d.transaction('f',m==='get'||m==='all'?'readonly':'readwrite'),s=t.objectStore('f'),q=m==='put'?s.put(v,k):m==='del'?s.delete(k):m==='get'?s.get(k):s.getAllKeys();q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}})}
 function saveScript(){if(!restoring)dbp('put','script',script.slice())}
-function fl(){$('#fls').innerHTML=Object.keys(files).map(n=>{const f=files[n],e=esc(n);return '<div class="fr"><span>'+e+' <small>'+(f.buf?f.buf.byteLength:f.text.length)+' B</small></span><span>'+(/\.(glb|gltf)$/i.test(n)?'<button data-a="sc" data-n="'+e+'">Add to scene</button>':'')+(/\.html?$/i.test(n)?'<button data-a="run" data-n="'+e+'">Run</button>':'')+(f.text!=null?'<button data-a="ed" data-n="'+e+'">Edit</button>':'')+'<button class="s" data-a="rm" data-n="'+e+'">Remove</button></span></div>'}).join('')||'No files yet. Add a file or create index.html'}
+function fl(){$('#fls').innerHTML=Object.keys(files).map(n=>{const f=files[n],e=esc(n);return '<div class="fr"><span>'+e+' <small>'+(f.buf?f.buf.byteLength:f.text.length)+' B</small></span><span>'+(/\.(glb|gltf|fbx|obj)$/i.test(n)?'<button data-a="sc" data-n="'+e+'">Add to scene</button>':'')+(/\.html?$/i.test(n)?'<button data-a="run" data-n="'+e+'">Run</button>':'')+(f.text!=null?'<button data-a="ed" data-n="'+e+'">Edit</button>':'')+'<button class="s" data-a="rm" data-n="'+e+'">Remove</button></span></div>'}).join('')||'No files yet. Add a file or create index.html'}
 $('#fls').onclick=async e=>{const b=e.target,n=b.dataset.n,a=b.dataset.a,f=files[n];if(!a||!f)return;
  if(a==='rm'){delete files[n];dbp('del','file:'+n);objs.filter(o=>o.file===n).forEach(remove);if(cur===n){cur=null;$('#fe').value='';$('#fn').textContent=''}fl();st('Removed '+n)}
  if(a==='sc'){pushH();const o=await loadGLB(f.buf.slice(0),n);if(o){script.push('import '+n+' as '+o.name);$('#src').value=script.join('\n');saveScript();st('Added '+n+' to the scene')}}
@@ -235,7 +277,7 @@ $('#fls').onclick=async e=>{const b=e.target,n=b.dataset.n,a=b.dataset.a,f=files
  if(a==='run'){$('#fvf').srcdoc=f.text;$('#fv').hidden=false}};
 $('#fvc').onclick=()=>{$('#fv').hidden=true;$('#fvf').srcdoc=''};
 $('#fe').oninput=()=>{if(cur&&files[cur]){files[cur].text=$('#fe').value;dbp('put','file:'+cur,files[cur])}};
-$('#af').onchange=async e=>{for(const x of e.target.files){files[x.name]=TXT.test(x.name)?{text:await x.text()}:{buf:await x.arrayBuffer()};dbp('put','file:'+x.name,files[x.name])}fl();e.target.value='';st('Files added to the project')};
+$('#af').onchange=async e=>{const L=[...e.target.files];e.target.value='';await ingest(L);fl();st('Files added to the project')};
 $('#nfb').onclick=()=>{const n=$('#nfn').value.trim().replace(/[\/\\]/g,'_');if(!n)return;if(!files[n]){files[n]={text:/^index\.html?$/i.test(n)?IDX:''};dbp('put','file:'+n,files[n])}$('#nfn').value='';fl();st('Created '+n)};
 function crc(u){const t=crc.t||(crc.t=[...Array(256)].map((_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;return c>>>0}));let r=-1;for(const b of u)r=t[(r^b)&255]^(r>>>8);return(r^-1)>>>0}
 function zip(fs){const E=new TextEncoder(),parts=[],cd=[];let off=0;
@@ -269,6 +311,35 @@ $('#gg').onclick=async()=>{try{gsave();const q=$('#gq').value.trim(),f=$('#gf').
  const o=await loadGLB(b.slice(0),fname);if(o){script.push('import '+fname+' as '+o.name);$('#src').value=script.join('\n');saveScript();fl()}
  gout('Done: '+fname+' added to the scene');st('Generated '+fname)}catch(e){gout('Error: '+(e.message||e))}};
 gload();
+let sb=null,uid=null;
+const cmsg=t=>$('#cmsg').textContent=t,CF=['cu','ck','ce','cn'];
+function cloadSet(){try{CF.forEach(k=>{const v=localStorage.getItem('nova_'+k);if(v!=null)$('#'+k).value=v})}catch(e){}}
+function csaveSet(){try{CF.forEach(k=>localStorage.setItem('nova_'+k,$('#'+k).value))}catch(e){}}
+function client(){if(!window.supabase)throw new Error('Cloud library not loaded yet, retry in a few seconds');const u=$('#cu').value.trim(),k=$('#ck').value.trim();if(!u||!k)throw new Error('Paste your Supabase URL and anon key first');if(!sb||sb._k!==u+k){sb=window.supabase.createClient(u,k);sb._k=u+k}return sb}
+async function cauth(up){try{csaveSet();const c=client(),cr={email:$('#ce').value.trim(),password:$('#cp').value},r=up?await c.auth.signUp(cr):await c.auth.signInWithPassword(cr);if(r.error)throw r.error;
+ const s=(r.data&&r.data.session)||(await c.auth.getSession()).data.session;if(!s){cmsg('Check your email to confirm the account, then press Sign in');return}uid=s.user.id;cmsg('Signed in as '+s.user.email);await clist()}catch(e){cmsg('Error: '+(e.message||e))}}
+async function cinit(){try{if($('#cu').value&&$('#ck').value){const{data}=await client().auth.getSession();if(data.session){uid=data.session.user.id;cmsg('Signed in as '+data.session.user.email)}}}catch(e){}}
+async function cpush(){try{if(!uid)throw new Error('Sign in first');csaveSet();const c=client(),pn=sn($('#cn').value)||'myproject',base=uid+'/'+pn+'/',ks=Object.keys(files);
+ const up=async(n,blob,ct)=>{const r=await c.storage.from('nova-engine').upload(base+n,blob,{upsert:true,contentType:ct});if(r.error)throw new Error(n+': '+r.error.message)};
+ cmsg('Saving the scene script...');await up('scene.script',new Blob([script.join('\n')]),'text/plain');
+ let i=0;for(const n of ks){cmsg('Uploading '+(++i)+'/'+ks.length+': '+n);const f=files[n];await up(sz(n),f.buf?new Blob([f.buf]):new Blob([f.text]),f.buf?'application/octet-stream':'text/plain')}
+ cmsg('Saved project "'+pn+'" with '+ks.length+' files plus the scene script');await clist()}catch(e){cmsg('Error: '+(e.message||e))}}
+async function clist(){try{if(!uid)throw new Error('Sign in first');const r=await client().storage.from('nova-engine').list(uid,{limit:100});if(r.error)throw r.error;
+ $('#cl').innerHTML=r.data.filter(x=>x.id===null).map(x=>'<div class="fr"><span>'+esc(x.name)+'</span><span><button data-a="ld" data-n="'+esc(x.name)+'">Load</button><button class="s" data-a="dl" data-n="'+esc(x.name)+'">Delete</button></span></div>').join('')||'No saved projects yet'}catch(e){cmsg('Error: '+(e.message||e))}}
+async function cget(pn){const c=client(),base=uid+'/'+pn,r=await c.storage.from('nova-engine').list(base,{limit:1000});if(r.error)throw r.error;
+ const ns=r.data.filter(x=>x.id).map(x=>x.name);let sc='',i=0;reset();
+ for(const n of ns){cmsg('Downloading '+(++i)+'/'+ns.length+': '+n);const d=await c.storage.from('nova-engine').download(base+'/'+n);if(d.error)throw d.error;const buf=await d.data.arrayBuffer();
+  if(n==='scene.script'){sc=new TextDecoder().decode(buf);continue}files[n]=TXT.test(n)?{text:new TextDecoder().decode(buf)}:{buf};dbp('put','file:'+n,files[n])}
+ fl();for(const l of sc.split('\n'))if(l.trim())await exec(l,true);$('#cn').value=pn;cmsg('Loaded "'+pn+'" ('+ns.length+' files)');st('Project loaded from the cloud')}
+async function cdel(pn){const c=client(),base=uid+'/'+pn,r=await c.storage.from('nova-engine').list(base,{limit:1000});if(r.error)throw r.error;const ps=r.data.filter(x=>x.id).map(x=>base+'/'+x.name);
+ if(ps.length){const d=await c.storage.from('nova-engine').remove(ps);if(d.error)throw d.error}cmsg('Deleted "'+pn+'"');await clist()}
+$('#cin').onclick=()=>cauth(false);$('#cup').onclick=()=>cauth(true);
+$('#cso').onclick=async()=>{try{await client().auth.signOut();uid=null;$('#cl').innerHTML='';cmsg('Signed out')}catch(e){cmsg('Error: '+(e.message||e))}};
+$('#csv').onclick=cpush;$('#cls').onclick=clist;
+$('#cl').onclick=async e=>{const b=e.target,a=b.dataset.a,n=b.dataset.n;if(!a)return;try{if(a==='ld')await cget(n);else{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to delete';return}await cdel(n)}}catch(er){cmsg('Error: '+(er.message||er))}};
+cloadSet();cinit();
+$('#ex').onclick=()=>{try{const roots=objs.filter(o=>o.type!=='part'&&o.node.parent===S).map(o=>o.node);if(!roots.length){st('Nothing to export yet');return}st('Exporting the scene to GLB...');
+ new T.GLTFExporter().parse(roots,res=>{if(!(res instanceof ArrayBuffer)||new TextDecoder().decode(new Uint8Array(res,0,4))!=='glTF'){st('Export failed: the exporter did not make a valid GLB');return}save((sn($('#cn').value)||'nova-scene')+'.glb',new Blob([res],{type:'model/gltf-binary'}))},{binary:true,onlyVisible:true})}catch(e){st('Export failed: '+e.message)}};
 list();fl();
 (async()=>{try{const ks=(await dbp('all'))||[];for(const k of ks)if(String(k).startsWith('file:'))files[String(k).slice(5)]=await dbp('get',k);const sc=await dbp('get','script');
  if(Array.isArray(sc)&&sc.length){for(const l of sc)await exec(l,true);st('Project restored with '+Object.keys(files).length+' files')}}catch(e){st('Restore failed: '+e.message)}restoring=false;fl()})();
