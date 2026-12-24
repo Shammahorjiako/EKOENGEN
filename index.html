@@ -28,6 +28,7 @@ body.on #side{display:block}
 #cd{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:0}#cd[hidden]{display:none}#cd input{padding:8px;border-radius:8px;border:1px solid var(--mu);background:transparent;color:var(--fg);font:13px ui-monospace,monospace}#code #cd textarea{flex:none;height:110px;font-size:11px}#cmsg{white-space:pre-wrap;font:12px ui-monospace,monospace;border:1px solid var(--mu);border-radius:8px;padding:6px}
 #sd{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:0}#sd[hidden]{display:none}#sd input{padding:8px;border-radius:8px;border:1px solid var(--mu);background:transparent;color:var(--fg);font:13px ui-monospace,monospace}#smsg{white-space:pre-wrap;font:12px ui-monospace,monospace;border:1px solid var(--mu);border-radius:8px;padding:6px}
 .sk{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--mu)}.sk img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#222}.sk div{flex:1;min-width:0;font-size:12px}.sk button{padding:6px 10px}
+#od{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:0}#od[hidden]{display:none}#ock{display:flex;flex-direction:column;gap:5px;font-size:13px}#od label{display:flex;gap:6px;align-items:center}#od input[type=number]{padding:6px;border-radius:8px;border:1px solid var(--mu);background:transparent;color:var(--fg);width:90px}#omsg{white-space:pre-wrap;font:12px ui-monospace,monospace;border:1px solid var(--mu);border-radius:8px;padding:6px}
 #st{left:6px;right:6px;bottom:calc(62px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--mu);padding:5px 8px}
 #bar{left:6px;right:6px;bottom:calc(6px + env(safe-area-inset-bottom,0px));display:flex;gap:6px}
 #bar input{flex:1;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--mu);background:transparent;color:var(--fg);font-size:15px}
@@ -37,8 +38,8 @@ body.on #side{display:block}
 #fv{inset:calc(56px + env(safe-area-inset-top,0px)) 6px 6px 6px;z-index:5;display:flex;flex-direction:column;gap:6px}#fv[hidden]{display:none}#fvf{flex:1;border:0;border-radius:8px;background:#fff}
 </style></head><body>
 <canvas id="c"></canvas>
-<div class="pn" id="top"><button id="nw">New</button><label class="b">Import 3D<input id="glb" type="file" accept=".glb,.gltf,.fbx,.obj,.mtl,.zip,.bin,image/*" multiple hidden></label><button id="pv">Preview</button><button class="s" id="png" disabled>PNG</button><button class="s" id="sv">Save</button><button class="s" id="ex">Export GLB</button><button class="s" id="un">Undo</button><button class="s" id="rd">Redo</button></div>
-<div class="pn" id="code"><div style="display:flex;gap:6px"><button class="s a" id="t1">Scene script</button><button class="s" id="t2">Engine code</button><button class="s" id="t3">Files</button><button class="s" id="t4">Generate</button><button class="s" id="t5">Cloud</button><button class="s" id="t6">Sketchfab</button><button id="rs">Run script</button></div><textarea id="src" spellcheck="false"></textarea><pre id="en" hidden></pre><div id="fl" hidden><div class="row"><label class="b">Add file<input id="af" type="file" multiple hidden></label><input id="nfn" placeholder="new file name, e.g. index.html"><button id="nfb">Create</button><button class="s" id="zp">Download zip</button></div><div id="fls"></div><div id="fn" style="color:var(--mu);font-size:12px">Press Edit on a text file to change it</div><textarea id="fe" spellcheck="false"></textarea></div><div id="gn" hidden><div style="color:var(--mu);font-size:12px">Generate 3D with fal.ai Trellis (image to 3D). Pick a photo, or type a description and it makes the picture first. Your key stays in this browser only.</div><input id="gt" type="password" placeholder="fal key (paste once)"><input id="gq" placeholder="Describe it, e.g. a soldier in desert armor"><div style="display:flex;gap:6px;flex-wrap:wrap"><label class="b">Pick photo<input id="gf" type="file" accept="image/*" hidden></label><button id="gg">Generate</button></div><div id="gout"></div></div><div id="cd" hidden><div style="color:var(--mu);font-size:12px">Save your project to a private GitHub repo that you own. The token stays in this browser only and should only have access to that one repo.</div><input id="cu" placeholder="Repo, e.g. shammahorjiako/eko-saves"><input id="ck" type="password" placeholder="GitHub token (Contents: read and write)"><input id="cn" placeholder="Project name, e.g. eko-city"><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="csv">Save to GitHub</button><button class="s" id="cls">My projects</button></div><div id="cl"></div><div id="cmsg"></div></div><div id="sd" hidden><div style="color:var(--mu);font-size:12px">Search free downloadable models on Sketchfab. Searching needs no login. Adding a model needs your Sketchfab API token (Sketchfab settings, Password and API tab). Most models need credit to the creator, and credits are saved in credits.txt.</div><input id="sk" type="password" placeholder="Sketchfab API token (for downloads)"><input id="sq" placeholder="Search, e.g. modern building"><button id="ssb">Search</button><div id="sl"></div><div id="smsg"></div></div></div>
+<div class="pn" id="top"><button id="nw">New</button><label class="b">Import 3D<input id="glb" type="file" accept=".glb,.gltf,.fbx,.obj,.mtl,.zip,.bin,image/*" multiple hidden></label><button id="pv">Preview</button><button class="s" id="png" disabled>PNG</button><button class="s" id="sv">Save</button><button class="s" id="ex">Export GLB</button><button class="s" id="ea">Export for AI</button><button class="s" id="un">Undo</button><button class="s" id="rd">Redo</button></div>
+<div class="pn" id="code"><div style="display:flex;gap:6px"><button class="s a" id="t1">Scene script</button><button class="s" id="t2">Engine code</button><button class="s" id="t3">Files</button><button class="s" id="t4">Generate</button><button class="s" id="t5">Cloud</button><button class="s" id="t6">Sketchfab</button><button class="s" id="t7">Optimize</button><button id="rs">Run script</button></div><textarea id="src" spellcheck="false"></textarea><pre id="en" hidden></pre><div id="fl" hidden><div class="row"><label class="b">Add file<input id="af" type="file" multiple hidden></label><input id="nfn" placeholder="new file name, e.g. index.html"><button id="nfb">Create</button><button class="s" id="zp">Download zip</button></div><div id="fls"></div><div id="fn" style="color:var(--mu);font-size:12px">Press Edit on a text file to change it</div><textarea id="fe" spellcheck="false"></textarea></div><div id="gn" hidden><div style="color:var(--mu);font-size:12px">Generate 3D with fal.ai Trellis (image to 3D). Pick a photo, or type a description and it makes the picture first. Your key stays in this browser only.</div><input id="gt" type="password" placeholder="fal key (paste once)"><input id="gq" placeholder="Describe it, e.g. a soldier in desert armor"><div style="display:flex;gap:6px;flex-wrap:wrap"><label class="b">Pick photo<input id="gf" type="file" accept="image/*" hidden></label><button id="gg">Generate</button></div><div id="gout"></div></div><div id="cd" hidden><div style="color:var(--mu);font-size:12px">Save your project to a private GitHub repo that you own. The token stays in this browser only and should only have access to that one repo.</div><input id="cu" placeholder="Repo, e.g. shammahorjiako/eko-saves"><input id="ck" type="password" placeholder="GitHub token (Contents: read and write)"><input id="cn" placeholder="Project name, e.g. eko-city"><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="csv">Save to GitHub</button><button class="s" id="cls">My projects</button></div><div id="cl"></div><div id="cmsg"></div></div><div id="sd" hidden><div style="color:var(--mu);font-size:12px">Search free downloadable models on Sketchfab. Searching needs no login. Adding a model needs your Sketchfab API token (Sketchfab settings, Password and API tab). Most models need credit to the creator, and credits are saved in credits.txt.</div><input id="sk" type="password" placeholder="Sketchfab API token (for downloads)"><input id="sq" placeholder="Search, e.g. modern building"><button id="ssb">Search</button><div id="sl"></div><div id="smsg"></div></div><div id="od" hidden><div style="color:var(--mu);font-size:12px">Optimize the selected model. This makes a copy called NAME_opt and hides the original, so nothing is lost. Press Export GLB afterwards to keep the result.</div><button class="s" id="oan">Analyze selected</button><div id="ock"><label><input type="checkbox" id="o_bad" checked> Fix broken transforms</label><label><input type="checkbox" id="o_nrm" checked> Add missing normals</label><label><input type="checkbox" id="o_tex" checked> Merge duplicate textures</label><label><input type="checkbox" id="o_res" checked> Shrink textures to 1024</label><label><input type="checkbox" id="o_side" checked> Double-sided off (except leaves, fences, glass)</label><label><input type="checkbox" id="o_alpha" checked> Blending to cutout (keep glass)</label><label><input type="checkbox" id="o_mat" checked> Merge duplicate materials</label><label><input type="checkbox" id="o_col" checked> Collision boxes for buildings and walls</label><label><input type="checkbox" id="o_inst" checked> Instance repeated shapes</label><label><input type="checkbox" id="o_merge" checked> Merge meshes by material in chunks</label></div><div>Chunk size (meters) <input id="ocs" type="number" value="200"></div><button id="orun">Create optimized copy</button><div id="omsg"></div></div></div>
 <div class="pn" id="fv" hidden><button class="s" id="fvc">Close</button><iframe id="fvf" sandbox="allow-scripts"></iframe></div>
 <div class="pn" id="side"><div id="ol"></div><div id="tf"><input id="tx" type="number" step="any" title="x"><input id="ty" type="number" step="any" title="y"><input id="tz" type="number" step="any" title="z"><input id="tr" type="number" step="any" title="rotate deg"><input id="sx" type="number" step="any" title="scale x"><input id="sy" type="number" step="any" title="scale y"><input id="sz" type="number" step="any" title="scale z"></div><div style="color:var(--mu);margin-top:4px">x y z | rotate | scale x y z. Tap an object in 3D to select it.</div><div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap"><button class="s" id="bu">Up</button><button class="s" id="bd">Down</button><button class="s" id="bn">Next</button><button class="s" id="bg">Drag: off</button><button class="s" id="cp">Copy</button><button class="s" id="ps">Paste</button><button class="s" id="dp">Duplicate</button><button id="dl">Delete</button></div></div>
 <div class="pn" id="cc"><button class="s" id="cm">Cam: orbit</button><button class="s" id="sm">Slower</button><button class="s" id="sp">Faster</button><button class="s" id="cu">Up</button><button class="s" id="cd">Down</button></div>
@@ -56,6 +57,7 @@ body.on #side{display:block}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
@@ -141,7 +143,7 @@ function loadGLB(buf,fname,nm){return new Promise(res=>{const ext=(fname.split('
    mk(P1).parse(buf.slice(0),'',ok,e=>{if(/fetch|network|load|draco/i.test((e&&e.message)||String(e)))mk(P2).parse(buf.slice(0),'',ok,e2=>plain().parse(buf.slice(0),'',ok,fail));else fail(e)})}}
  catch(e){st('Could not read '+fname+': '+(e.message||e));res(null)}})}
 function fit(o,h){const b=bbox(o),s=(b.max.y-b.min.y)||1;o.node.scale.multiplyScalar(h/s);const b2=bbox(o);o.node.position.y-=b2.min.y}
-const VERBS='new add set move rotate scale fit delete select focus play free time ground import cam size color help copy paste duplicate speed'.split(' ');
+const VERBS='new add set move rotate scale fit delete select focus play free time ground import cam size color help copy paste duplicate speed hide show'.split(' ');
 async function exec(line,log=true){const w=line.trim().split(/\s+/),v=(w[0]||'').toLowerCase();if(!v)return true;
  const num=i=>parseFloat(w[i]),O=()=>find(w[1]),rad=d=>d*Math.PI/180;let ok=true,o,pushed=false,lg=null;if(MUT.includes(v)&&!restoring){pushH();pushed=true}
  switch(v){
@@ -166,6 +168,7 @@ async function exec(line,log=true){const w=line.trim().split(/\s+/),v=(w[0]||'')
  case'import':{const b=files[w[1]]&&files[w[1]].buf;if(b)await loadGLB(b.slice(0),w[1],w[3]);else{st('File '+w[1]+' not loaded, import it again');ok=false}break}
  case'copy':o=O();if(o){clip=o;lg='';st('Copied '+o.name)}else ok=false;break;
  case'duplicate':case'paste':{let s=v==='paste'?clip:O();const c=Math.min(50,parseInt(w[v==='paste'?1:2])||1);if(!s||!objs.includes(s)){st('Copy or select something first');ok=false;break}lg='duplicate '+s.name+(c>1?' '+c:'');for(let i=0;i<c;i++)s=dup(s);clip=s;break}
+ case'hide':case'show':o=O();if(o)o.node.visible=v==='show';else ok=false;break;
  case'size':o=O();if(o&&num(2)>0){const b=bbox(o),s=b.getSize(new T.Vector3()),W=num(2),H=num(3)>0?num(3):W,D=num(4)>0?num(4):W,sc=o.node.scale;sc.x*=W/(s.x||1);sc.y*=H/(s.y||1);sc.z*=D/(s.z||1);o.node.position.y+=b.min.y-bbox(o).min.y;retex(o)}else ok=false;break;
  case'color':o=O();if(o&&w[2])o.node.traverse(m=>{if(m.isMesh&&m.material.color)m.material.color.set(w[2])});else ok=false;break;
  case'help':st('add 5 buildings in NAME | size NAME w h d | color NAME #hex | move NAME x y z | rotate NAME deg | scale NAME f | delete NAME | focus NAME | play NAME | time H');break;
@@ -185,8 +188,8 @@ $('#glb').onchange=async e=>{const L=[...e.target.files];e.target.value='';st('R
 $('#ol').onclick=e=>{const o=find(e.target.dataset.n);if(o){sel=o;list()}};
 ['tx','ty','tz','tr','sx','sy','sz'].forEach(id=>{$('#'+id).onfocus=()=>{tf0=snap();tfd=false};$('#'+id).oninput=()=>{if(!sel)return;if(!tfd&&tf0){hist.push(tf0);redo.length=0;tfd=true}const n=sel.node;n.position.set(+$('#tx').value||0,+$('#ty').value||0,+$('#tz').value||0);n.rotation.y=(+$('#tr').value||0)*Math.PI/180;const g=a=>+$('#s'+a).value>0?+$('#s'+a).value:n.scale[a];n.scale.set(g('x'),g('y'),g('z'));retex(sel);hlUp()};
  $('#'+id).onchange=()=>{const n=sel.node,p=n.position,c=n.scale;script.push('set '+sel.name+' '+[p.x,p.y,p.z].map(v=>+v.toFixed(2)).join(' '),'rotate '+sel.name+' '+Math.round(n.rotation.y*180/Math.PI),'scale '+sel.name+' '+[c.x,c.y,c.z].map(v=>+v.toFixed(3)).join(' '));$('#src').value=script.join('\n');saveScript()}});
-function tab(n){['src','en','fl','gn','cd','sd'].forEach((id,i)=>$('#'+id).hidden=i!==n);[1,2,3,4,5,6].forEach(i=>$('#t'+i).classList.toggle('a',i===n+1));if(n===1)$('#en').textContent=$('#eng').textContent;if(n===2)fl()}
-$('#t1').onclick=()=>tab(0);$('#t2').onclick=()=>tab(1);$('#t3').onclick=()=>tab(2);$('#t4').onclick=()=>tab(3);$('#t5').onclick=()=>tab(4);$('#t6').onclick=()=>tab(5);
+function tab(n){['src','en','fl','gn','cd','sd','od'].forEach((id,i)=>$('#'+id).hidden=i!==n);[1,2,3,4,5,6,7].forEach(i=>$('#t'+i).classList.toggle('a',i===n+1));if(n===1)$('#en').textContent=$('#eng').textContent;if(n===2)fl()}
+$('#t1').onclick=()=>tab(0);$('#t2').onclick=()=>tab(1);$('#t3').onclick=()=>tab(2);$('#t4').onclick=()=>tab(3);$('#t5').onclick=()=>tab(4);$('#t6').onclick=()=>tab(5);$('#t7').onclick=()=>tab(6);
 $('#rs').onclick=async()=>{const L=$('#src').value.split('\n').filter(x=>x.trim());reset();for(const l of L)await exec(l);st('Script ran: '+L.length+' lines')};
 $('#sv').onclick=()=>save('nova-project.json',new Blob([JSON.stringify({engine:'nova',script,glbFiles:Object.keys(files)},null,1)],{type:'application/json'}));
 async function save(fn,data){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement('a');a.href=u;a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);st('Saved '+fn)}
@@ -207,11 +210,11 @@ function setCam(m){if(m===camMode)return;const d=new T.Vector3();C.getWorldDirec
  camMode=m;$('#cm').textContent='Cam: '+m;st(m==='fly'?'Fly cam: drag to look, WASD or left thumb to move, Q/E down/up, wheel or pinch to go forward.':'Orbit cam')}
 $('#cm').onclick=()=>setCam(camMode==='fly'?'orbit':'fly');
 $('#sm').onclick=()=>{fspeed=Math.max(1,fspeed/1.5);osp/=1.5;st('Speed '+Math.round(fspeed))};$('#sp').onclick=()=>{fspeed*=1.5;osp*=1.5;st('Speed '+Math.round(fspeed))};
-[['cu','KeyE'],['cd','KeyQ']].forEach(([id,k])=>{const b=$('#'+id);b.onpointerdown=e=>{e.preventDefault();keys[k]=1};['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>keys[k]=0))});const hist=[],redo=[],MUT='new add set move rotate scale fit delete size color import duplicate paste'.split(' ');
-function snap(){return{o:objs.map(o=>({o,par:o.node.parent,p:o.node.position.clone(),r:o.node.rotation.clone(),s:o.node.scale.clone()})),script:script.slice(),sel}}
+[['cu','KeyE'],['cd','KeyQ']].forEach(([id,k])=>{const b=$('#'+id);b.onpointerdown=e=>{e.preventDefault();keys[k]=1};['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>keys[k]=0))});const hist=[],redo=[],MUT='new add set move rotate scale fit delete size color import duplicate paste hide show'.split(' ');
+function snap(){return{o:objs.map(o=>({o,par:o.node.parent,p:o.node.position.clone(),r:o.node.rotation.clone(),s:o.node.scale.clone(),v:o.node.visible})),script:script.slice(),sel}}
 function pushH(){hist.push(snap());if(hist.length>60)hist.shift();redo.length=0}
 function apply(s){const keep=new Set(s.o.map(x=>x.o));for(const o of objs)if(!keep.has(o)&&(o.type!=='part'||o.cl)&&o.node.parent)o.node.parent.remove(o.node);
- for(const x of s.o){if(x.par&&x.o.node.parent!==x.par)x.par.add(x.o.node);x.o.node.position.copy(x.p);x.o.node.rotation.copy(x.r);x.o.node.scale.copy(x.s)}
+ for(const x of s.o){if(x.par&&x.o.node.parent!==x.par)x.par.add(x.o.node);x.o.node.position.copy(x.p);x.o.node.rotation.copy(x.r);x.o.node.scale.copy(x.s);x.o.node.visible=x.v}
  objs.length=0;objs.push(...s.o.map(x=>x.o));script=s.script;sel=objs.includes(s.sel)?s.sel:null;list();$('#src').value=script.join('\n');saveScript()}
 function undo(){const s=hist.pop();if(!s){st('Nothing to undo');return}redo.push(snap());apply(s);st('Undone')}
 function redoIt(){const s=redo.pop();if(!s){st('Nothing to redo');return}hist.push(snap());apply(s);st('Redone')}
@@ -241,7 +244,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();if(camMode==='fly'){const d=n
 addEventListener('keydown',e=>{if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))keys[e.code]=1});addEventListener('keyup',e=>keys[e.code]=0);
 function tick(dt){fr++;const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),
  dx=-Math.sin(yaw)*f+Math.cos(yaw)*s,dz=-Math.cos(yaw)*f-Math.sin(yaw)*s,mv=Math.hypot(dx,dz)>.1;
- if(mode==='play'&&sel){const n=sel.node;if(mv){const v=(keys.ShiftLeft?10:5)*dt/Math.hypot(dx,dz);n.position.x+=dx*v;n.position.z+=dz*v;n.rotation.y=Math.atan2(dx,dz)}
+ if(mode==='play'&&sel){const n=sel.node;if(mv){const v=(keys.ShiftLeft?10:5)*dt/Math.hypot(dx,dz);const nx=n.position.x+dx*v,nz=n.position.z+dz*v;if(!hitCol(nx,n.position.z,n))n.position.x=nx;if(!hitCol(n.position.x,nz,n))n.position.z=nz;n.rotation.y=Math.atan2(dx,dz)}
   if(fr%6===0){const t=objs.find(q=>q.type==='glb');if(t){rc.set(new T.Vector3(n.position.x,n.position.y+3,n.position.z),new T.Vector3(0,-1,0));const h=rc.intersectObject(t.node,true);if(h.length)n.position.y=h[0].point.y}}
   tgt.lerp(new T.Vector3(n.position.x,n.position.y+1.5,n.position.z),.15);hl.visible=false;syncT()}
  else if(camMode==='fly'){const fw=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+fj[1],rt=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+fj[0],up=(keys.KeyE?1:0)-(keys.KeyQ?1:0),v=fspeed*(keys.ShiftLeft?3:1)*dt,
@@ -360,8 +363,108 @@ $('#sl').onclick=async e=>{const b=e.target;if(!b.dataset.u)return;try{sksave();
   files[cr]={text:((files[cr]&&files[cr].text)||'Models from Sketchfab. Check each license and credit the creators:\n')+line};dbp('put','file:'+cr,files[cr]);fl();smsg('Added "'+b.dataset.n+'". The credit is saved in credits.txt')}
  }catch(er){smsg('Error: '+(er.message||er))}b.disabled=false};
 skload();$('#ssb').onclick=ssearch;$('#sq').onkeydown=e=>{if(e.key==='Enter')ssearch()};
-$('#ex').onclick=()=>{try{const roots=objs.filter(o=>o.type!=='part'&&o.node.parent===S).map(o=>o.node);if(!roots.length){st('Nothing to export yet');return}st('Exporting the scene to GLB...');
- new T.GLTFExporter().parse(roots,res=>{if(!(res instanceof ArrayBuffer)||new TextDecoder().decode(new Uint8Array(res,0,4))!=='glTF'){st('Export failed: the exporter did not make a valid GLB');return}save((sn($('#cn').value)||'nova-scene')+'.glb',new Blob([res],{type:'model/gltf-binary'}))},{binary:true,onlyVisible:true})}catch(e){st('Export failed: '+e.message)}};
+const OT=['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap','alphaMap','lightMap','bumpMap','displacementMap'],omsg=t=>$('#omsg').textContent=t;
+const f32=a=>{if(a.array instanceof Float32Array&&!a.isInterleavedBufferAttribute)return a;const o=new Float32Array(a.count*a.itemSize),fn=['getX','getY','getZ','getW'];for(let i=0;i<a.count;i++)for(let k=0;k<a.itemSize;k++)o[i*a.itemSize+k]=a[fn[k]](i);return new T.BufferAttribute(o,a.itemSize)};
+function imgKey(t){const im=t.image;if(!im||!im.width)return t.uuid;try{const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.drawImage(im,0,0,48,48);const d=x.getImageData(0,0,48,48).data;let h=2166136261;for(let i=0;i<d.length;i++){h^=d[i];h=Math.imul(h,16777619)}return im.width+'x'+im.height+':'+(h>>>0)}catch(e){return t.uuid}}
+const tpar=t=>[t.wrapS,t.wrapT,t.flipY,t.encoding,t.repeat.x,t.repeat.y,t.offset.x,t.offset.y,t.rotation,t.minFilter,t.magFilter].join(',');
+function matKey(m){const p=[m.type,m.color&&m.color.getHex(),m.emissive&&m.emissive.getHex(),m.roughness,m.metalness,m.opacity,m.transparent,m.alphaTest,m.side,m.flatShading,m.vertexColors,m.emissiveIntensity,m.envMapIntensity,m.normalScale&&m.normalScale.x,m.clearcoat,m.transmission,m.depthWrite,m.blending];OT.forEach(k=>p.push(m[k]?m[k].uuid:0));return p.join('|')}
+function oStats(root){root.updateMatrixWorld(true);const mats=new Set(),texs=new Set(),mk=new Set(),gk=new Map();let tris=0,dc=0,dbl=0,trn=0,nonrm=0,nouv=0,bad=0,meshes=0,mb=0;
+ root.traverse(o=>{if(!o.isMesh){if(o!==root&&!o.matrix.elements.every(isFinite))bad++;return}
+  if(!o.matrix.elements.every(isFinite)||Math.abs(o.matrixWorld.determinant())<1e-12)bad++;
+  const g=o.geometry,p=g&&g.attributes.position;if(!p)return;meshes++;const c=o.isInstancedMesh?o.count:1;tris+=(g.index?g.index.count:p.count)/3*c;
+  const ms=Array.isArray(o.material)?o.material:[o.material];dc+=o.isInstancedMesh?1:ms.length;
+  ms.forEach(m=>{mats.add(m);mk.add(matKey(m));if(m.side===T.DoubleSide)dbl++;if(m.transparent)trn++;OT.forEach(k=>{const t=m[k];if(t&&!texs.has(t)){texs.add(t);if(t.image&&t.image.width)mb+=t.image.width*t.image.height*4*1.33/1e6}})});
+  if(!g.attributes.normal)nonrm++;if(!g.attributes.uv)nouv++;const gkey=p.count+'|'+(g.index?g.index.count:0);gk.set(gkey,(gk.get(gkey)||0)+1)});
+ let rep=0;gk.forEach(v=>{if(v>2)rep+=v});return{meshes,dc,tris:Math.round(tris),mats:mats.size,um:mk.size,texs:texs.size,mb:Math.round(mb),dbl,trn,nonrm,nouv,bad,rep}}
+function oText(s){return'Meshes: '+s.meshes+' | Draw calls: '+s.dc+'\nTriangles: '+s.tris.toLocaleString()+'\nMaterials: '+s.mats+' ('+s.um+' unique)\nTextures: '+s.texs+' (about '+s.mb+' MB in memory)\nDouble-sided materials: '+s.dbl+' | Blended: '+s.trn+'\nMeshes without normals: '+s.nonrm+' | without UVs: '+s.nouv+'\nBroken transforms: '+s.bad+'\nMeshes that repeat a shape: '+s.rep}
+function dedupeTex(ms){const seen=new Map();let n=0;ms.forEach(m=>OT.forEach(k=>{const t=m[k];if(!t)return;const key=imgKey(t)+'#'+tpar(t),c=seen.get(key);if(!c)seen.set(key,t);else if(c!==t){m[k]=c;n++}}));return n}
+function resizeTex(ms,max){const done=new Map();let n=0;ms.forEach(m=>OT.forEach(k=>{const t=m[k];if(!t||!t.image||!t.image.width)return;const w=t.image.width,h=t.image.height;if(Math.max(w,h)<=max)return;let nt=done.get(t);
+ if(!nt){const s=max/Math.max(w,h),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext('2d').drawImage(t.image,0,0,c.width,c.height);nt=new T.CanvasTexture(c);
+  ['wrapS','wrapT','flipY','encoding','anisotropy','minFilter','magFilter'].forEach(p=>nt[p]=t[p]);nt.repeat.copy(t.repeat);nt.offset.copy(t.offset);nt.center.copy(t.center);nt.rotation=t.rotation;nt.name=t.name;done.set(t,nt)}m[k]=nt;n++}));return n}
+function dedupeMat(meshes){const seen=new Map(),gone=new Set();const fix=m=>{const k=matKey(m),c=seen.get(k);if(!c){seen.set(k,m);return m}if(c!==m)gone.add(m);return c};
+ meshes.forEach(o=>{o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material)});return gone.size}
+function fixSide(ms){let n=0;const thin=/leaf|leaves|foliage|fence|grid|glass|plant|tree|grass|wire|net|cloth|flag|window|curtain|hair|rail/i;ms.forEach(m=>{if(m.side===T.DoubleSide&&!m.transparent&&!(m.alphaTest>0)&&!m.alphaMap&&!thin.test(m.name||'')){m.side=T.FrontSide;n++}});return n}
+function alphaCut(ms){let n=0;ms.forEach(m=>{if(m.transparent&&m.map&&m.opacity>=.99&&!(m.transmission>0)&&!/glass|window|water|visor|liquid/i.test(m.name||'')){m.transparent=false;m.alphaTest=Math.max(m.alphaTest||0,.5);m.depthWrite=true;m.needsUpdate=true;n++}});return n}
+function fixNormals(meshes){let n=0;meshes.forEach(o=>{if(!o.geometry.attributes.normal){o.geometry=o.geometry.clone();o.geometry.computeVertexNormals();n++}});return n}
+function fixBad(root){let reset=0;const del=[];root.updateMatrixWorld(true);root.traverse(o=>{if(o===root)return;if(!o.matrix.elements.every(isFinite)){o.position.set(0,0,0);o.quaternion.identity();o.scale.set(1,1,1);o.updateMatrix();reset++}else if(o.isMesh&&Math.abs(o.matrixWorld.determinant())<1e-12)del.push(o)});del.forEach(o=>o.parent&&o.parent.remove(o));return[reset,del.length]}
+function mkCol(meshes){const boxes=[];meshes.forEach(o=>{if(!o.parent)return;const b=new T.Box3().setFromObject(o),s=b.getSize(new T.Vector3());if(s.y<1.2||(s.x<.4&&s.z<.4)||s.y<Math.min(s.x,s.z)*.15)return;boxes.push(b)});return boxes}
+function instanceShapes(root,meshes){const inv=new T.Matrix4().copy(root.matrixWorld).invert(),groups=new Map();
+ meshes.forEach(o=>{if(!o.parent||o.isInstancedMesh)return;const g=o.geometry,p=g.attributes.position;if(!p||Array.isArray(o.material))return;let h=2166136261;const st=Math.max(1,Math.floor(p.array.length/2048));for(let i=0;i<p.array.length;i+=st){h^=(p.array[i]*1000)|0;h=Math.imul(h,16777619)}
+  const k=p.count+'|'+(g.index?g.index.count:0)+'|'+(h>>>0)+'|'+o.material.uuid;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(o)});
+ let made=0,removed=0;groups.forEach(L=>{if(L.length<3)return;const im=new T.InstancedMesh(L[0].geometry,L[0].material,L.length);L.forEach((o,i)=>{im.setMatrixAt(i,new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));o.parent.remove(o)});
+  im.castShadow=im.receiveShadow=true;im.frustumCulled=false;im.instanceMatrix.needsUpdate=true;root.add(im);made++;removed+=L.length});return[made,removed]}
+function mergeChunks(root,meshes,cell){const inv=new T.Matrix4().copy(root.matrixWorld).invert(),groups=new Map(),c=new T.Vector3();
+ meshes.forEach(o=>{if(!o.parent||o.isInstancedMesh||Array.isArray(o.material)||(o.morphTargetInfluences&&o.morphTargetInfluences.length))return;if(!o.geometry.attributes.position)return;
+  new T.Box3().setFromObject(o).getCenter(c);const k=o.material.uuid+'|'+Math.floor(c.x/cell)+'|'+Math.floor(c.z/cell);if(!groups.has(k))groups.set(k,{m:o.material,L:[]});groups.get(k).L.push(o)});
+ let made=0,removed=0;groups.forEach(G=>{if(G.L.length<2)return;const gs=G.L.map(o=>{const s=o.geometry,pc=s.attributes.position.count,g=new T.BufferGeometry();g.setAttribute('position',f32(s.attributes.position).clone());
+   g.setIndex(s.index?new T.BufferAttribute(new Uint32Array(s.index.array),1):new T.BufferAttribute(Uint32Array.from({length:pc},(_,i)=>i),1));
+   if(s.attributes.normal)g.setAttribute('normal',f32(s.attributes.normal).clone());else g.computeVertexNormals();
+   g.setAttribute('uv',s.attributes.uv?f32(s.attributes.uv).clone():new T.BufferAttribute(new Float32Array(pc*2),2));g.applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));return g});
+  const mg=T.BufferGeometryUtils.mergeBufferGeometries(gs,false);if(!mg)return;const mm=new T.Mesh(mg,G.m);mm.castShadow=mm.receiveShadow=true;root.add(mm);G.L.forEach(o=>o.parent&&o.parent.remove(o));made++;removed+=G.L.length});return[made,removed]}
+function hitCol(x,z,n){for(const o of objs){if(!o.col||!o.node.visible)continue;for(const b of o.col){if(x+.4>b.min.x&&x-.4<b.max.x&&z+.4>b.min.z&&z-.4<b.max.z&&n.position.y+1.7>b.min.y+.4&&n.position.y<b.max.y-.3)return true}}return false}
+$('#oan').onclick=()=>{if(!sel||sel.type==='part'){omsg('Select an imported model first (tap it, or pick it from the list).');return}
+ omsg('Analyzing '+sel.name+'...\n\n'+oText(oStats(sel.node))+'\n\nNot done in the browser: simplifying heavy meshes, LOD versions, KTX2 texture compression, and UV unwrapping. Use Blender or gltf-transform for those. Unused data is dropped automatically when you press Export GLB.')};
+$('#orun').onclick=async()=>{try{if(!sel||sel.type==='part')throw new Error('Select an imported model first (tap it, or pick it from the list)');const src=sel,root=src.node.clone(true),ck=id=>$('#'+id).checked,cell=Math.max(10,+$('#ocs').value||200),log=[];
+ omsg('Working... a big model can take a minute.');await new Promise(r=>setTimeout(r,50));root.updateMatrixWorld(true);const before=oStats(root);
+ let meshes=[];root.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh&&!o.isInstancedMesh&&o.geometry&&o.geometry.attributes.position)meshes.push(o)});
+ meshes.forEach(o=>{o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone()});
+ const mats=()=>{const s=new Set();meshes.forEach(o=>(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>s.add(m)));return[...s]};
+ if(ck('o_bad')){const[r,d]=fixBad(root);log.push('Broken transforms reset: '+r+', empty meshes removed: '+d);meshes=meshes.filter(o=>o.parent)}
+ if(ck('o_nrm'))log.push('Normals added: '+fixNormals(meshes));
+ if(ck('o_tex'))log.push('Duplicate textures merged: '+dedupeTex(mats()));
+ if(ck('o_res'))log.push('Textures shrunk to 1024: '+resizeTex(mats(),1024));
+ if(ck('o_side'))log.push('Double-sided turned off: '+fixSide(mats()));
+ if(ck('o_alpha'))log.push('Blending changed to cutout: '+alphaCut(mats()));
+ if(ck('o_mat'))log.push('Duplicate materials removed: '+dedupeMat(meshes));
+ root.updateMatrixWorld(true);let col=null;if(ck('o_col')){col=mkCol(meshes);log.push('Collision boxes: '+col.length)}
+ if(ck('o_inst')){const[a,b]=instanceShapes(root,meshes);log.push('Repeated shapes instanced: '+a+' ('+b+' meshes replaced)');meshes=meshes.filter(o=>o.parent)}
+ if(ck('o_merge')){const[a,b]=mergeChunks(root,meshes,cell);log.push('Merged chunks: '+a+' ('+b+' meshes merged)')}
+ root.updateMatrixWorld(true);const after=oStats(root);pushH();const o=reg(uniq(src.name.replace(/\d+$/,'')+'_opt'),root,'glb',[]);o.col=col;src.node.visible=false;list();
+ omsg('Created "'+o.name+'". The original is hidden (type: show '+src.name+').\n\n'+log.join('\n')+'\n\nBEFORE\n'+oText(before)+'\n\nAFTER\n'+oText(after)+'\n\nCheck the result for holes in walls or missing details. If it looks wrong, delete '+o.name+' and show the original.');st('Optimized copy created')}catch(e){omsg('Error: '+(e.message||e))}};
+const NOVA_README=`# Nova Engine project
+
+This zip is a 3D scene made in Nova Engine, packaged so an AI can read it and help edit it.
+
+## Files
+- scene.glb: the whole scene baked into one 3D file. Units are meters, Y is up. Each top-level node has extras.nova = {name, type}, and the first node has extras.novaScript with the editing script.
+- scene.script: the engine commands that built and edited the scene, one per line.
+- scene-manifest.json: every object with position, rotation in degrees, scale, size in meters, triangle count, materials and draw calls.
+- project/: the text files of the project, for example index.html.
+Model files that were imported are not included separately. They are already inside scene.glb.
+
+## How an AI should help
+Read scene-manifest.json first. To change the scene, reply with engine commands, one per line, using only the commands below. Object names come from the manifest.
+
+## Commands
+- new
+- add buildings N [modern|scifi|ruins] [in NAME] [size F]
+- add trees N [in NAME]
+- move NAME x y z   (set works the same)
+- rotate NAME degrees   (around the Y axis)
+- scale NAME f   or   scale NAME fx fy fz
+- size NAME width height depth   (final size in meters)
+- fit NAME height   (scale so the object is that tall)
+- color NAME #rrggbb
+- delete NAME
+- duplicate NAME [count]
+- hide NAME / show NAME
+- focus NAME / play NAME / free
+- time HOUR / ground #rrggbb
+- cam fly / cam orbit / speed N
+`;
+function manifest(){const V=v=>[v.x,v.y,v.z].map(n=>+n.toFixed(3)),D=r=>[r.x,r.y,r.z].map(n=>+(n*180/Math.PI).toFixed(1));
+ const top=n=>{let p=n.parent;while(p){const q=objs.find(x=>x.node===p&&x.type!=='part');if(q)return q.name;p=p.parent}return null};
+ const rows=objs.filter(o=>o.type!=='part').map(o=>{const n=o.node,sz=new T.Box3().setFromObject(n).getSize(new T.Vector3());let st=null;try{st=oStats(n)}catch(e){}
+  return{name:o.name,type:o.type,file:o.file||null,visible:n.visible,position:V(n.position),rotation_deg:D(n.rotation),scale:V(n.scale),size_m:V(sz),triangles:st?st.tris:null,materials:st?st.mats:null,draw_calls:st?st.dc:null,has_collision:!!o.col}});
+ const parts=objs.filter(o=>o.type==='part').map(o=>({name:o.name,inside:top(o.node),position:V(o.node.position),rotation_deg:D(o.node.rotation),scale:V(o.node.scale)}));
+ return{engine:'Nova Engine',exported:new Date().toISOString(),units:'meters, Y is up',objects:rows,parts_selected_or_edited:parts,project_files:Object.keys(files)}}
+function exportGlb(cb){const roots=objs.filter(o=>o.type!=='part'&&o.node.parent===S).map(o=>o.node);if(!roots.length){st('Nothing to export yet');return}
+ const saved=roots.map(n=>n.userData);roots.forEach(n=>{const o=objs.find(q=>q.node===n);n.userData=Object.assign({},n.userData,{nova:{name:o.name,type:o.type}})});roots[0].userData.novaScript=script.join('\n');
+ const restore=()=>roots.forEach((n,i)=>n.userData=saved[i]);
+ try{new T.GLTFExporter().parse(roots,res=>{restore();if(!(res instanceof ArrayBuffer)||new TextDecoder().decode(new Uint8Array(res,0,4))!=='glTF'){st('Export failed: the exporter did not make a valid GLB');return}cb(res)},{binary:true,onlyVisible:true})}catch(e){restore();st('Export failed: '+e.message)}}
+$('#ex').onclick=()=>{st('Exporting the scene to GLB...');exportGlb(res=>save((sn($('#cn').value)||'nova-scene')+'.glb',new Blob([res],{type:'model/gltf-binary'})))};
+$('#ea').onclick=()=>{st('Packing the project for AI...');exportGlb(res=>{try{const E=new TextEncoder(),fs=[['scene.glb',new Uint8Array(res)],['scene.script',E.encode(script.join('\n'))],['scene-manifest.json',E.encode(JSON.stringify(manifest(),null,1))],['README.md',E.encode(NOVA_README)]];
+  for(const n in files){const f=files[n];if(f.text!=null)fs.push(['project/'+n,E.encode(f.text)])}save((sn($('#cn').value)||'nova-project')+'-for-ai.zip',zip(fs))}catch(e){st('Export failed: '+e.message)}})};
 list();fl();
 (async()=>{try{const ks=(await dbp('all'))||[];for(const k of ks)if(String(k).startsWith('file:'))files[String(k).slice(5)]=await dbp('get',k);const sc=await dbp('get','script');
  if(Array.isArray(sc)&&sc.length){for(const l of sc)await exec(l,true);st('Project restored with '+Object.keys(files).length+' files')}}catch(e){st('Restore failed: '+e.message)}restoring=false;fl()})();
